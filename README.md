@@ -2,6 +2,13 @@
 
 gulp-table2csv is a [gulp](https://github.com/wearefractal/gulp) plugin to convert html table to csv easily.
 
+## Recap (2014–2018)
+
+Version 1.0.0 (tag `v1.0.0`) came out on 19/02/2014: the plugin reads each HTML file with `jsdom` and jQuery, turns
+the rows of `table tr` into CSV lines and renames the output file the same way `gulp-rename` does (string, function or
+hash). The only later change, on 05/02/2018, moved jQuery from `~2.1.0` to `^3.3.1` and added `package-lock.json`.
+**Status:** inactive, no commits since 05/02/2018. History in [CHANGELOG.md](CHANGELOG.md).
+
 ## Usage
 
 gulp-table2csv provides simple file converting methods.
@@ -29,7 +36,7 @@ gulp.task('html2csv', function() {
 			prefix: "bonjour-",
 			suffix: "-hola",
 			extname: ".csv"
-	    })
+	    }))
 	    .pipe(gulp.dest("./"));
 });
 ```
@@ -43,6 +50,15 @@ gulp.task('html2csv', function() {
   * KNOWN ISSUE: The base set when using brace expansion may not be what you expect (See wearefractal/glob2base#1). Use the `base` option described above.
 * `basename` is the filename without the extension like path.basename(filename, path.extname(filename)).
 * `extname` is the file extension including the '.' like path.extname(filename).
+* The first row of each table is read from its `th` cells and every other row from its `td` cells; each cell becomes a
+  quoted CSV field, with inner double quotes doubled.
+
+## Development
+
+```bash
+npm install
+npx gulp jshint   # lint index.js with the rules in .jshintrc
+```
 
 ## License
 
